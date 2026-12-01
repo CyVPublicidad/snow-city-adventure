@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Reserva tu equipo · Snow City Adventure</title>
-<link rel="stylesheet" href="estancia.css?v=4">
-<script defer src="reserva-demo.js?v=5"></script>
+<link rel="stylesheet" href="estancia.css?v=6">
+<script defer src="reserva-demo.js?v=6"></script>
 </head>
-<body>
+<body class="booking-page">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
     <div class="wrap header-inner">
@@ -25,9 +25,12 @@
     <h1>Reserva tu equipo</h1>
     <p class="booking-intro">Tarifas 2026/27 con IVA. Reserva de prueba sin envío de datos.</p>
     <form id="simulador" method="dialog">
-        <div id="paso"></div>
+        <div class="wizard-panel">
+            <p class="wizard-stage" id="etapa"></p>
+            <div id="paso"></div>
+        </div>
         <div class="summary">
-            <strong>Total del alquiler <output id="total" aria-live="polite">—</output></strong>
+            <div class="summary-price"><strong>Total del alquiler</strong> <output id="total" aria-live="polite">—</output></div>
             <div class="wizard-actions">
                 <button type="button" class="back-button" id="volver" hidden>Volver</button>
                 <button type="submit" class="button" id="avanzar" disabled>Continuar</button>

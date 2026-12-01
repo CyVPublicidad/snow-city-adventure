@@ -1,5 +1,6 @@
 const form = document.querySelector('#simulador');
 const panel = document.querySelector('#paso');
+const stage = document.querySelector('#etapa');
 const back = document.querySelector('#volver');
 const next = document.querySelector('#avanzar');
 const totalOutput = document.querySelector('#total');
@@ -151,6 +152,13 @@ function render(focus = true) {
     back.hidden = state.step === 'dates';
     const person = state.people[state.index];
     const label = `Persona ${state.index + 1} de ${state.count}`;
+    stage.textContent = {
+        dates: '1 de 4 · Fechas',
+        count: '2 de 4 · Grupo',
+        equipment: '3 de 4 · Equipo por persona',
+        extras: '3 de 4 · Equipo por persona',
+        review: '4 de 4 · Resumen',
+    }[state.step];
     switch (state.step) {
         case 'dates':
             panel.innerHTML = `
