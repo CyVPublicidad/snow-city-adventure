@@ -125,17 +125,28 @@ function modeDetails(person) {
         </div>`;
 }
 
+const packClothing = ['pantalón', 'chaqueta', 'guantes', 'gafas', 'casco'];
+const extraComponents = {
+    '1-17': (name) => [name.toLowerCase()],
+    '1-18': (name) => [name.split(' (')[0].toLowerCase()],
+    '2-5': (name) => [name.replace(' junior', '').toLowerCase()],
+    '3-1': (name) => [name.toLowerCase()],
+    '3-3': () => ['raquetas', 'bastones'],
+};
+
+function includedComponents(person) {
+    const included = new Set(person.mode === 'pack' ? packClothing : []);
+    if (person.type === 'junior' && person.mode === 'completo') included.add('casco');
+    if (person.type === 'esqui' && ['completo', 'suelto', 'pack'].includes(person.mode)) included.add('bastones');
+    return included;
+}
+
 function availableExtras(person) {
     const junior = person.type === 'junior' || person.age === 'junior';
-    const included = new Set();
-    if (person.mode === 'pack') {
-        for (const item of ['Pantalón', 'Chaqueta', 'Pantalón (tallas especiales)', 'Chaqueta (tallas especiales)', 'Pantalón junior', 'Chaqueta junior', 'Guantes', 'Gafas', 'Casco']) included.add(item);
-    }
-    if (person.type === 'junior' && person.mode === 'completo') included.add('Casco');
-    if (person.type === 'esqui' && ['completo', 'suelto', 'pack'].includes(person.mode)) included.add('Bastones');
+    const included = includedComponents(person);
     return [...extrasByAge[junior ? 'junior' : 'adult'], ...commonExtras].flatMap((id) =>
         (rates[id].variants ?? [id === '2-7' ? 'Botas apreskí junior' : rates[id].name])
-            .filter((name) => !included.has(name))
+            .filter((name) => !extraComponents[id]?.(name).some((component) => included.has(component)))
             .map((name) => ({ id, name })),
     );
 }
@@ -189,9 +200,11 @@ function render(focus = true) {
             break;
         case 'extras': {
             const options = availableExtras(person);
+            const included = [...includedComponents(person)];
             panel.innerHTML = `
                 <p class="place">${label}</p>
                 <h2 tabindex="-1">Ropa y accesorios</h2>
+                ${included.length ? `<p class="wizard-help"><strong>Ya incluidos en tu equipo:</strong> ${included.join(', ')}.</p>` : ''}
                 <p class="wizard-help">${person.type === 'ropa' ? 'Elige al menos un artículo.' : 'Puedes añadir artículos o continuar.'} Los importes corresponden a todo el periodo.</p>
                 <fieldset class="wizard-group">
                     <legend>Qué quieres añadir</legend>
